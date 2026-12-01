@@ -38,6 +38,7 @@ namespace Assets.Scripts.Satellite
         public void UpdatePosition(Julian time, EciTime viewerLocation)
         {
             double mpe = orbit.Epoch.Diff(time).TotalMinutes;
+
             var positionECI = orbit.PositionEci(mpe);
             Vector eci = positionECI.Position;
             Vector viewer = viewerLocation.Position;

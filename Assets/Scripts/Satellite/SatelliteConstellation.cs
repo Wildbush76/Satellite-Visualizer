@@ -19,6 +19,8 @@ namespace Assets.Scripts.Satellite
         private World world;
         private SatelliteGroupConfig type;
 
+        private static readonly TimeSpan OMM_STALE_TIME = TimeSpan.FromDays(10);
+
         public bool Active
         {
             get => active; set
@@ -39,18 +41,29 @@ namespace Assets.Scripts.Satellite
             OrbitMeanMessages.ForEach(CreateSatellite);
         }
 
+        private static bool CheckOmmValid(string file)
+        {
+            if (File.Exists(file))
+            {
+                DateTime lastWrite = File.GetLastWriteTimeUtc(file);
+                TimeSpan timeSinceWrite = DateTime.UtcNow - lastWrite;
+                if (timeSinceWrite >= OMM_STALE_TIME)
+                    return false;
+                return true;
+            }
+            return false;
+        }
+
         public void Initialize(SatelliteGroupConfig group)
         {
             type = group;
-            if (File.Exists(group.OmmFile))
+            if (CheckOmmValid(group.OmmFile))
             {
+                Debug.Log($"Omm file missing or stale for {group.Name}. Downloading file");
                 LoadOmmFile(group.OmmFile);
             }
             else
-            {
                 _ = DownloadThenLoad();
-            }
-
         }
 
         private async Awaitable DownloadThenLoad()
