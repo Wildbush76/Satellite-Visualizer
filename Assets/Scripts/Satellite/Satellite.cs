@@ -21,6 +21,14 @@ namespace Assets.Scripts.Satellite
                 color = value;
             }
         }
+        public string Name
+        {
+            get => orbit.SatName;
+        }
+        public string NoradId
+        {
+            get => orbit.SatNoradId;
+        }
 
 
         public void Initialize(Omm omm)
@@ -50,6 +58,25 @@ namespace Assets.Scripts.Satellite
 
             var toFocus = focus.position - transform.position;
             transform.rotation = Quaternion.LookRotation(toFocus, Vector3.up);
+        }
+
+        public Vector2 GetAzimuthZenith(Julian time, EciTime viewerLocation)
+        {
+
+            double mpe = orbit.Epoch.Diff(time).TotalMinutes;
+
+            var positionECI = orbit.PositionEci(mpe);
+            Vector eci = positionECI.Position;
+            Vector viewer = viewerLocation.Position;
+
+            Vector3 toSatellite = new((float)(eci.X - viewer.X), (float)(eci.Y - viewer.Y), (float)(eci.Z - viewer.Z));
+
+            var n = toSatellite.normalized;
+
+            float azimuthRad = Mathf.Atan2(n.x, n.z);
+            float zenithRad = Mathf.Acos(n.y);
+
+            return new(azimuthRad, zenithRad);
         }
 
 

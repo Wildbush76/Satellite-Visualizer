@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using Assets.Scripts.Celestrak;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using Zeptomoby.OrbitTools;
 
 namespace Assets.Scripts.Satellite
@@ -20,6 +23,28 @@ namespace Assets.Scripts.Satellite
         private SatelliteGroupConfig type;
 
         private static readonly TimeSpan OMM_STALE_TIME = TimeSpan.FromDays(10);
+
+
+        private readonly List<Tuple<string, List<AZdata>>> data = new();
+
+
+        [Serializable]
+        private readonly struct AZdata
+        {
+            public readonly float azimuth;
+            public readonly float zenith;
+            public readonly string satelliteName;
+            public readonly string satelliteNoradId;
+
+            public AZdata(float azimuth, float zenith, string satelliteName, string satelliteNoradId)
+            {
+                this.azimuth = azimuth;
+                this.zenith = zenith;
+                this.satelliteName = satelliteName;
+                this.satelliteNoradId = satelliteNoradId;
+            }
+
+        }
 
         public bool Active
         {
@@ -93,6 +118,7 @@ namespace Assets.Scripts.Satellite
         public void Update()
         {
             UpdateSatellites(world.WorldTimeJulian, world.ViewerPositionECI);
+
         }
 
         void Start()
@@ -102,6 +128,43 @@ namespace Assets.Scripts.Satellite
         public void UpdateSatellites(Julian time, EciTime viewerLocation)
         {
             satellites.ForEach((s) => s.UpdatePosition(time, viewerLocation));
+
+
+            //Do only for gallieo
+            if (type != SatelliteGroupConfig.GALILEO)
+                return;
+
+            List<AZdata> snapshot = new(satellites.Count);
+            foreach (Satellite sat in satellites)
+            {
+                var az = sat.GetAzimuthZenith(time, viewerLocation);
+
+                AZdata d = new(az.x, az.y, sat.Name, sat.NoradId);
+                snapshot.Add(d);
+            }
+
+            data.Add(new(time.ToTime().ToString(), snapshot));
+        }
+
+        void OnDestroy()
+        {
+            if (data.Count == 0)
+                return;
+
+            StringBuilder builder = new();
+
+            builder.AppendLine("Date,Satellite Name, NoradId, azimuth, zenith");
+
+            foreach (var entry in data)
+            {
+                foreach (var az in entry.Item2)
+                {
+                    builder.AppendLine($"{entry.Item1},{az.satelliteName},{az.satelliteNoradId},{az.azimuth},{az.zenith}");
+                }
+            }
+
+            string savePath = Path.Combine(UnityEngine.Application.persistentDataPath, "data" + ".csv");
+            File.WriteAllText(savePath, builder.ToString());
         }
 
     }

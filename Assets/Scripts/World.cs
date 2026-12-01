@@ -13,7 +13,7 @@ namespace Assets.Scripts
 
         public DateTime WorldTime { get; private set; } = DateTime.UtcNow;
         public Julian WorldTimeJulian { get => new Julian(WorldTime); }
-        public Site Site { get; private set; } = new Site(0, 0, 0);
+        public Site Site { get; private set; } = new Site(32.991853, 96.757811, 231);//32.991853°N 96.757811°W UT dallas
         public EciTime ViewerPositionECI
         {
             get => Site.PositionEci(WorldTimeJulian);
