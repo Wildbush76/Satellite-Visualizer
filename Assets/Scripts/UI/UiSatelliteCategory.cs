@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Assets.Scripts.Satellite;
+using Assets.Scripts.Satellite.Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,21 +19,21 @@ namespace Assets.Scripts.UI
         private TextMeshProUGUI categoryTitle;
 
 
-        private readonly List<UiSatelliteGroup> groups = new();
+        private readonly List<UiSatelliteConstellation> groups = new();
 
-        public void Initialize(SatelliteCategory category)
+        public void Initialize(SatelliteCategoryConfig category)
         {
-            categoryTitle.text = category.ToString();
-            if (SatelliteGroupConfig.ALL_GROUPS.TryGetValue(category, out var groupList))
+            categoryTitle.text = category.Name;
+            foreach (var constellation in category.Members)
             {
-                groupList.ForEach(CreateGroup);
+                CreateGroup(constellation);
             }
         }
 
-        private void CreateGroup(SatelliteGroupConfig groupConfig)
+        private void CreateGroup(SatelliteConstellationConfig groupConfig)
         {
             var obj = GameObject.Instantiate(groupPrefab, groupsTransform);
-            var group = obj.GetComponent<UiSatelliteGroup>();
+            var group = obj.GetComponent<UiSatelliteConstellation>();
             group.Initialize(groupConfig);
             groups.Add(group);
         }

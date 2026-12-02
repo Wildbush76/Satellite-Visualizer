@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Assets.Scripts.Satellite;
+using Assets.Scripts.Satellite.Config;
 using TMPro;
 using Unity.VectorGraphics;
 using UnityEngine;
@@ -8,7 +9,7 @@ using UnityEngine.UI;
 
 namespace Assets.Scripts.UI
 {
-    public class UiSatelliteGroup : MonoBehaviour
+    public class UiSatelliteConstellation : MonoBehaviour
     {
         [SerializeField]
         private TextMeshProUGUI groupTitle;
@@ -19,7 +20,7 @@ namespace Assets.Scripts.UI
         private Toggle toggle;
         private string groupId;
 
-        public void Initialize(SatelliteGroupConfig groupConfig)
+        public void Initialize(SatelliteConstellationConfig groupConfig)
         {
             groupTitle.text = groupConfig.Name;
             icon.color = groupConfig.Color;

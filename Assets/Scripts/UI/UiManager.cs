@@ -1,4 +1,5 @@
 using Assets.Scripts.Satellite;
+using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 
 namespace Assets.Scripts.UI
@@ -11,9 +12,9 @@ namespace Assets.Scripts.UI
         private Transform categories;
         void Start()
         {
-            foreach (SatelliteCategory category in SatelliteGroupConfig.ALL_GROUPS.Keys)
+            foreach (SatelliteCategoryConfig category in SatelliteCategoryConfig.ALL_CATEGORIES)
             {
-                var obj = GameObject.Instantiate(categoryPrefab, categories);
+                var obj = Instantiate(categoryPrefab, categories);
                 var uiCategory = obj.GetComponent<UiSatelliteCategory>();
                 uiCategory.Initialize(category);
             }

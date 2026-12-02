@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 
 namespace Assets.Scripts.Satellite
@@ -29,7 +30,7 @@ namespace Assets.Scripts.Satellite
             DontDestroyOnLoad(gameObject);
         }
 
-        private void CreateGroup(SatelliteGroupConfig type)
+        private void CreateGroup(SatelliteConstellationConfig type)
         {
             var obj = GameObject.Instantiate(satelliteGroupPrefab, transform);
             SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
@@ -43,17 +44,14 @@ namespace Assets.Scripts.Satellite
 
         private void LoadGroups()
         {
-            foreach (var groupList in SatelliteGroupConfig.ALL_GROUPS.Values)
-            {
-                groupList.ForEach(CreateGroup);
-            }
+            foreach (var category in SatelliteCategoryConfig.ALL_CATEGORIES)
+                foreach (var constellation in category.Members)
+                    CreateGroup(constellation);
         }
 
         void Start()
         {
             LoadGroups();
         }
-
-
     }
 }

@@ -5,6 +5,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Xml;
 using Assets.Scripts.Celestrak;
+using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 using Zeptomoby.OrbitTools;
 
@@ -17,7 +18,7 @@ namespace Assets.Scripts.Satellite
         [SerializeField]
         private GameObject satellitePrefab;
         private World world;
-        private SatelliteGroupConfig type;
+        private SatelliteConstellationConfig type;
 
         private static readonly TimeSpan OMM_STALE_TIME = TimeSpan.FromDays(10);
 
@@ -54,7 +55,7 @@ namespace Assets.Scripts.Satellite
             return false;
         }
 
-        public void Initialize(SatelliteGroupConfig group)
+        public void Initialize(SatelliteConstellationConfig group)
         {
             type = group;
             if (CheckOmmValid(group.OmmFile))
