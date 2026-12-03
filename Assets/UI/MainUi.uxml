@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainUi.uss?fileID=7433441132597879392&amp;guid=5edbc4c4da87586438eb43f5859cad13&amp;type=3#MainUi"/>
+    <ui:VisualElement name="Panel" style="flex-grow: 1;">
+        <ui:MultiColumnTreeView columns="" sort-column-descriptions="" name="tree">
+            <ui:Columns primary-column-name="name">
+                <ui:Column name="name" title="Name" width="80%" stretchable="false" min-width="50px"/>
+                <ui:Column name="enabled" title="Enabled" width="20%" sortable="false"/>
+            </ui:Columns>
+        </ui:MultiColumnTreeView>
+    </ui:VisualElement>
+</ui:UXML>
