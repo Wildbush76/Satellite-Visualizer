@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using Assets.Scripts.Satellite;
 using Assets.Scripts.Satellite.Config;
+using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,14 +15,21 @@ namespace Assets.Scripts.UI
         private interface ICategoryOrConstellation
         {
             public string Name { get; }
-            public bool Enabled { get; }
+            public bool Enabled { get; set; }
         }
         private class Category : ICategoryOrConstellation
         {
             public string Name { get; }
+            [CreateProperty]
             public bool Enabled
             {
                 get => constellations.Any(x => x.Enabled);
+
+                set
+                {
+                    foreach (var constellation in constellations)
+                        constellation.Enabled = value;
+                }
             }
 
             public readonly IReadOnlyCollection<Constellation> constellations;
@@ -32,13 +41,28 @@ namespace Assets.Scripts.UI
         }
         private class Constellation : ICategoryOrConstellation
         {
+            private readonly GameObject obj;
             public string Name { get; }
-            public bool Enabled { get; }
+            [CreateProperty]
+            public bool Enabled
+            {
+                get => obj.activeInHierarchy;
+                set => obj.SetActive(value);
+            }
 
-            public Constellation(string name, bool enabled)
+            public Constellation(string name, string celestrakId)
             {
                 Name = name;
-                Enabled = enabled;
+                if (SatelliteManager.Instance.constellations.TryGetValue(celestrakId, out var constellation))
+                {
+                    obj = constellation.gameObject;
+                }
+                else
+                {
+                    obj = null;
+                    Debug.LogError($"Failed to find constellation Name:{name} ID:{celestrakId}");
+                }
+
             }
         }
 
@@ -46,28 +70,61 @@ namespace Assets.Scripts.UI
         private void SetupSatelliteVisualControls(MultiColumnTreeView tree)
         {
             tree.SetRootItems(GetSatelliteVisualRoots());
-            tree.columns["name"].makeCell = () => new Label();
-            tree.columns["enabled"].makeCell = () => new Toggle();
-            tree.columns["name"].bindCell = (element, index) => (element as Label).text = tree.GetItemDataForId<ICategoryOrConstellation>(index).Name;
-            tree.columns["enabled"].bindCell = (element, index) => (element as Toggle).value = tree.GetItemDataForId<ICategoryOrConstellation>(index).Enabled;
+
+            var nameColumn = tree.columns["name"];
+            nameColumn.makeCell = () => new Label();
+            nameColumn.bindCell = (element, index) => (element as Label).text = tree.GetItemDataForIndex<ICategoryOrConstellation>(index).Name;
+
+
+            var enabledColumn = tree.columns["enabled"];
+            enabledColumn.makeCell = () => new Toggle();
+            enabledColumn.bindCell = (element, index) =>
+            {
+                var toggle = element as Toggle;
+                var itemData = tree.GetItemDataForIndex<ICategoryOrConstellation>(index);
+
+                toggle.dataSource = itemData;
+
+                toggle.SetBinding("value", new DataBinding
+                {
+                    dataSourcePath = new PropertyPath(nameof(ICategoryOrConstellation.Enabled)),
+                    bindingMode = BindingMode.TwoWay
+                });
+            };
+
+            enabledColumn.unbindCell = (element, index) =>
+            {
+                var toggle = element as Toggle;
+                toggle.ClearBinding("value");
+                toggle.dataSource = null;
+            };
+        }
+
+        private List<Category> GetCategoriesAsUiType()
+        {
+            List<Category> categories = new(SatelliteCategoryConfig.ALL_CATEGORIES.Count);
+            foreach (var catConfig in SatelliteCategoryConfig.ALL_CATEGORIES)
+            {
+                List<Constellation> constellations = new(catConfig.Members.Count);
+                foreach (var constellationConfig in catConfig.Members)
+                {
+                    constellations.Add(new Constellation(constellationConfig.Name, constellationConfig.CelestrakId));
+                }
+                categories.Add(new Category(catConfig.Name, constellations));
+            }
+            return categories;
         }
         private List<TreeViewItemData<ICategoryOrConstellation>> GetSatelliteVisualRoots()
         {
             int id = 0;
             List<TreeViewItemData<ICategoryOrConstellation>> roots = new(SatelliteCategoryConfig.ALL_CATEGORIES.Count);
-            foreach (var category in SatelliteCategoryConfig.ALL_CATEGORIES)
+            foreach (var category in GetCategoriesAsUiType())
             {
-                List<TreeViewItemData<ICategoryOrConstellation>> constellations = new(category.Members.Count);
-                List<Constellation> constellationList = new List<Constellation>(category.Members.Count);
-                foreach (var constellation in category.Members)
-                {
-                    Constellation constellationItemData = new(constellation.Name, true);//all start enabled by default
-                    constellationList.Add(constellationItemData);
-                    constellations.Add(new TreeViewItemData<ICategoryOrConstellation>(id++, constellationItemData));
-                }
+                List<TreeViewItemData<ICategoryOrConstellation>> constellationsItemData = new(category.constellations.Count);
+                foreach (var constellation in category.constellations)
+                    constellationsItemData.Add(new TreeViewItemData<ICategoryOrConstellation>(id++, constellation));
 
-                Category categoryItemData = new(category.Name, constellationList);
-                roots.Add(new TreeViewItemData<ICategoryOrConstellation>(id++, categoryItemData, constellations));
+                roots.Add(new TreeViewItemData<ICategoryOrConstellation>(id++, category, constellationsItemData));
             }
             return roots;
         }

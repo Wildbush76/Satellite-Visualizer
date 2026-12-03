@@ -10,11 +10,16 @@ namespace Assets.Scripts.UI
     public partial class UiManager : MonoBehaviour
     {
         private int UIVersion = -1;
+        private PanelRenderer panel;
         void Start()
         {
-            var panel = GetComponent<PanelRenderer>();
+            panel = GetComponent<PanelRenderer>();
             panel.RegisterUIReloadCallback(OnUIReload);
-            //SetupSatelliteVisualControls();
+        }
+
+        void OnDestroy()
+        {
+            panel.UnregisterUIReloadCallback(OnUIReload);
         }
 
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)

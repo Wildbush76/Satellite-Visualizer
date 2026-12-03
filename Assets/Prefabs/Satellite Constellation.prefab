@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 178470653165164025}
   - component: {fileID: 586605454483981731}
   m_Layer: 0
-  m_Name: Satellite Group
+  m_Name: Satellite Constellation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

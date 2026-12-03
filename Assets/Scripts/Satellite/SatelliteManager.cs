@@ -12,9 +12,9 @@ namespace Assets.Scripts.Satellite
 
 
         [SerializeField]
-        private GameObject satelliteGroupPrefab;
+        private GameObject satelliteConstellationPrefab;
 
-        public readonly Dictionary<string, SatelliteConstellation> satelliteGroups = new();
+        public readonly Dictionary<string, SatelliteConstellation> constellations = new();
 
 
         private void Awake()
@@ -28,15 +28,17 @@ namespace Assets.Scripts.Satellite
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            LoadGroups();
         }
 
         private void CreateGroup(SatelliteConstellationConfig type)
         {
-            var obj = GameObject.Instantiate(satelliteGroupPrefab, transform);
+            var obj = GameObject.Instantiate(satelliteConstellationPrefab, transform);
             SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
             group.Initialize(type);
 
-            if (!satelliteGroups.TryAdd(type.CelestrakId, group))
+            if (!constellations.TryAdd(type.CelestrakId, group))
             {
                 Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", type.ToString()), obj);
             }
@@ -49,9 +51,5 @@ namespace Assets.Scripts.Satellite
                     CreateGroup(constellation);
         }
 
-        void Start()
-        {
-            LoadGroups();
-        }
     }
 }
