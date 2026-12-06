@@ -50,19 +50,10 @@ namespace Assets.Scripts.UI
                 set => obj.SetActive(value);
             }
 
-            public Constellation(string name, string celestrakId)
+            public Constellation(string name, GameObject constellation)
             {
                 Name = name;
-                if (SatelliteManager.Instance.constellations.TryGetValue(celestrakId, out var constellation))
-                {
-                    obj = constellation.gameObject;
-                }
-                else
-                {
-                    obj = null;
-                    Debug.LogError($"Failed to find constellation Name:{name} ID:{celestrakId}");
-                }
-
+                obj = constellation;
             }
         }
 
@@ -108,7 +99,14 @@ namespace Assets.Scripts.UI
                 List<Constellation> constellations = new(catConfig.Members.Count);
                 foreach (var constellationConfig in catConfig.Members)
                 {
-                    constellations.Add(new Constellation(constellationConfig.Name, constellationConfig.CelestrakId));
+                    if (satelliteManager.constellations.TryGetValue(constellationConfig.CelestrakId, out var constellation))
+                    {
+                        constellations.Add(new Constellation(constellationConfig.Name, constellation.gameObject));
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"Failed to find constellation for {constellation.name}");
+                    }
                 }
                 categories.Add(new Category(catConfig.Name, constellations));
             }

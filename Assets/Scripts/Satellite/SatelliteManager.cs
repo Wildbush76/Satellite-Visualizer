@@ -8,9 +8,6 @@ namespace Assets.Scripts.Satellite
 
     public class SatelliteManager : MonoBehaviour
     {
-        public static SatelliteManager Instance { get; private set; }
-
-
         [SerializeField]
         private GameObject satelliteConstellationPrefab;
 
@@ -19,16 +16,7 @@ namespace Assets.Scripts.Satellite
 
         private void Awake()
         {
-            if (Instance != null && Instance != null)
-            {
-                Debug.LogWarning("More than instance of a satelliteManager found. Destroying extra");
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
             DontDestroyOnLoad(gameObject);
-
             LoadGroups();
         }
 

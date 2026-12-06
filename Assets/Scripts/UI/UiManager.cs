@@ -1,4 +1,5 @@
 
+using Assets.Scripts.Satellite;
 using Meta.XR.ImmersiveDebugger.UserInterface.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,6 +10,9 @@ namespace Assets.Scripts.UI
     [RequireComponent(typeof(PanelRenderer))]
     public partial class UiManager : MonoBehaviour
     {
+
+        [SerializeField]
+        private SatelliteManager satelliteManager;
         private int UIVersion = -1;
         private PanelRenderer panel;
         void Start()
