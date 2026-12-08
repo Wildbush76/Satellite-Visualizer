@@ -6498,8 +6498,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1928584833}
+  m_Children: []
   m_Father: {fileID: 1310832424}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1205317112
@@ -7164,7 +7163,7 @@ Transform:
   m_GameObject: {fileID: 1331303150}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.29}
+  m_LocalPosition: {x: 0, y: 0, z: 1.281}
   m_LocalScale: {x: 0.20046706, y: 0.20046706, z: 0.20046706}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10721,6 +10720,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1928584833}
   - component: {fileID: 1928584832}
+  - component: {fileID: 1928584834}
   m_Layer: 0
   m_Name: SatelliteManager
   m_TagString: Untagged
@@ -10754,8 +10754,28 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1205317111}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &1928584834
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928584831}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 1205317111}
+    weight: 1
 --- !u!1 &1935411014
 GameObject:
   m_ObjectHideFlags: 0
@@ -11713,3 +11733,4 @@ SceneRoots:
   - {fileID: 1495571857}
   - {fileID: 788048543}
   - {fileID: 1234490433}
+  - {fileID: 1928584833}

@@ -38,6 +38,7 @@ namespace Assets.Scripts.Satellite
 
             List<Omm> OrbitMeanMessages = Omm.Parse(ommDoc);
             OrbitMeanMessages.ForEach(CreateSatellite);
+            Debug.Log($"{type.Name} loaded {satellites.Count} satellites!");
         }
 
         private static bool CheckOmmValid(string file)

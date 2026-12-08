@@ -37,6 +37,5 @@ namespace Assets.Scripts.Satellite
                 foreach (var constellation in category.Members)
                     CreateGroup(constellation);
         }
-
     }
 }
