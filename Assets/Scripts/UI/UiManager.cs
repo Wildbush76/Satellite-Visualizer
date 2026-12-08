@@ -1,37 +1,29 @@
 
 using Assets.Scripts.Satellite;
 using Meta.XR.ImmersiveDebugger.UserInterface.Generic;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 
 namespace Assets.Scripts.UI
 {
-    [RequireComponent(typeof(PanelRenderer))]
+    [RequireComponent(typeof(UIDocument))]
     public partial class UiManager : MonoBehaviour
     {
 
         [SerializeField]
         private SatelliteManager satelliteManager;
         private int UIVersion = -1;
-        private PanelRenderer panel;
+        private UIDocument document;
         void Start()
         {
-            panel = GetComponent<PanelRenderer>();
-            panel.RegisterUIReloadCallback(OnUIReload);
+            document = GetComponent<UIDocument>();
+            Setup(document.rootVisualElement);
         }
 
-        void OnDestroy()
+        private void Setup(VisualElement root)
         {
-            panel.UnregisterUIReloadCallback(OnUIReload);
-        }
-
-        private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
-        {
-            if (version == UIVersion)
-                return;
-            UIVersion = version;
-
             var tree = root.Q<MultiColumnTreeView>("tree");
             SetupSatelliteVisualControls(tree);
         }
