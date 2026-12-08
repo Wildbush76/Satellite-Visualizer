@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 
@@ -8,35 +7,25 @@ namespace Assets.Scripts.Satellite
 
     public class SatelliteManager : MonoBehaviour
     {
-        public static SatelliteManager Instance { get; private set; }
-
-
         [SerializeField]
-        private GameObject satelliteGroupPrefab;
+        private GameObject satelliteConstellationPrefab;
 
-        public readonly Dictionary<string, SatelliteConstellation> satelliteGroups = new();
+        public readonly Dictionary<string, SatelliteConstellation> constellations = new();
 
 
         private void Awake()
         {
-            if (Instance != null && Instance != null)
-            {
-                Debug.LogWarning("More than instance of a satelliteManager found. Destroying extra");
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
             DontDestroyOnLoad(gameObject);
+            LoadGroups();
         }
 
         private void CreateGroup(SatelliteConstellationConfig type)
         {
-            var obj = GameObject.Instantiate(satelliteGroupPrefab, transform);
+            var obj = GameObject.Instantiate(satelliteConstellationPrefab, transform);
             SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
             group.Initialize(type);
 
-            if (!satelliteGroups.TryAdd(type.CelestrakId, group))
+            if (!constellations.TryAdd(type.CelestrakId, group))
             {
                 Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", type.ToString()), obj);
             }
@@ -49,9 +38,5 @@ namespace Assets.Scripts.Satellite
                     CreateGroup(constellation);
         }
 
-        void Start()
-        {
-            LoadGroups();
-        }
     }
 }

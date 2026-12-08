@@ -1,23 +1,32 @@
+
 using Assets.Scripts.Satellite;
-using Assets.Scripts.Satellite.Config;
+using Meta.XR.ImmersiveDebugger.UserInterface.Generic;
+using UnityEditor.Overlays;
 using UnityEngine;
+using UnityEngine.UIElements;
+
 
 namespace Assets.Scripts.UI
 {
-    public class UiManager : MonoBehaviour
+    [RequireComponent(typeof(UIDocument))]
+    public partial class UiManager : MonoBehaviour
     {
+
         [SerializeField]
-        private GameObject categoryPrefab;
-        [SerializeField]
-        private Transform categories;
+        private SatelliteManager satelliteManager;
+        private UIDocument document;
         void Start()
         {
-            foreach (SatelliteCategoryConfig category in SatelliteCategoryConfig.ALL_CATEGORIES)
-            {
-                var obj = Instantiate(categoryPrefab, categories);
-                var uiCategory = obj.GetComponent<UiSatelliteCategory>();
-                uiCategory.Initialize(category);
-            }
+            document = GetComponent<UIDocument>();
+            Setup(document.rootVisualElement);
         }
+
+        private void Setup(VisualElement root)
+        {
+            var tree = root.Q<MultiColumnTreeView>("tree");
+            SetupSatelliteVisualControls(tree);
+        }
+
+
     }
 }

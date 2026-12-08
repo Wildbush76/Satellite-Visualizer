@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Android;
 using Zeptomoby.OrbitTools;
 namespace Assets.Scripts.Satellite
 {
