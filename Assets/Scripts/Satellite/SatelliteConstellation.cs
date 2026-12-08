@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.IO;
-using System.Threading.Tasks;
 using System.Xml;
 using Assets.Scripts.Celestrak;
 using Assets.Scripts.Satellite.Config;

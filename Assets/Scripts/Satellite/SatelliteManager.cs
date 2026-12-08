@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 

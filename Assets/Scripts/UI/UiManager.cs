@@ -14,7 +14,6 @@ namespace Assets.Scripts.UI
 
         [SerializeField]
         private SatelliteManager satelliteManager;
-        private int UIVersion = -1;
         private UIDocument document;
         void Start()
         {

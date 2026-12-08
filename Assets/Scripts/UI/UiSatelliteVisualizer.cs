@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
-using Assets.Scripts.Satellite;
 using Assets.Scripts.Satellite.Config;
 using Unity.Properties;
 using UnityEngine;
