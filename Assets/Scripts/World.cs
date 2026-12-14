@@ -43,7 +43,7 @@ namespace Assets.Scripts
 
         private void Update()
         {
-            WorldTime = WorldTime.AddHours(Time.deltaTime);
+            WorldTime = WorldTime.AddHours(Time.deltaTime / 5);
         }
 
         private void InitGPS()
