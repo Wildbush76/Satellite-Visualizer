@@ -10,12 +10,13 @@ namespace Assets.Scripts.Satellite
         [SerializeField]
         private GameObject satelliteConstellationPrefab;
 
-        public readonly Dictionary<string, SatelliteConstellation> constellations = new();
+        [SerializeField]
+        private readonly int MAX_UPDATES_PER_FRAME = 500;
 
+        public readonly Dictionary<string, SatelliteConstellation> constellations = new();
 
         private void Awake()
         {
-            DontDestroyOnLoad(gameObject);
             LoadGroups();
         }
 
@@ -36,6 +37,17 @@ namespace Assets.Scripts.Satellite
             foreach (var category in SatelliteCategoryConfig.ALL_CATEGORIES)
                 foreach (var constellation in category.Members)
                     CreateGroup(constellation);
+        }
+
+        public void Update()
+        {
+            int updates = MAX_UPDATES_PER_FRAME;
+            foreach (var constellation in constellations.Values)
+            {
+                updates = constellation.UpdateSatellites(updates);
+                if (updates == 0)
+                    return;
+            }
         }
     }
 }

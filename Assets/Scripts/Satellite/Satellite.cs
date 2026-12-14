@@ -5,7 +5,8 @@ namespace Assets.Scripts.Satellite
     [RequireComponent(typeof(SpriteRenderer))]
     public class Satellite : MonoBehaviour
     {
-        private const float ORBIT_RANGE = 10;//unity units - This is how far they will actually be
+        [SerializeField]
+        private float ORBIT_RANGE = 10;//unity units - This is how far they will actually be
 
         private Transform focus;//the point all the satellites look at
         private SpriteRenderer sprite;

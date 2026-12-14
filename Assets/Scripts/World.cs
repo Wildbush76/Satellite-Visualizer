@@ -8,8 +8,18 @@ namespace Assets.Scripts
     {
         public static World Instance { get; private set; }
 
-        public DateTime WorldTime { get; private set; } = DateTime.UtcNow;
-        public Julian WorldTimeJulian { get => new Julian(WorldTime); }
+        public DateTime WorldTime
+        {
+            get => worldTime;
+            private set
+            {
+                worldTime = value;
+                worldTimeJulian = new Julian(value);
+            }
+        }
+        public Julian WorldTimeJulian { get => worldTimeJulian; }
+        private DateTime worldTime;
+        private Julian worldTimeJulian;
         public Site Site { get; private set; } = new Site(0, 0, 0);
         public EciTime ViewerPositionECI
         {
@@ -26,6 +36,7 @@ namespace Assets.Scripts
             }
 
             Instance = this;
+            worldTime = DateTime.UtcNow;
             DontDestroyOnLoad(gameObject);
         }
 
