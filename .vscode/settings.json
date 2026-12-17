@@ -91,6 +91,5 @@
         "editor.codeActionsOnSave": {
             "source.organizeImports": "explicit"
         }
-    },
-    "dotnet.defaultSolution": "Satellite-Visualizer.slnx"
+    }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Assets.Scripts.Satellite.Config;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 namespace Assets.Scripts.Satellite
@@ -11,7 +12,10 @@ namespace Assets.Scripts.Satellite
         private GameObject satelliteConstellationPrefab;
 
         [SerializeField]
-        private readonly int MAX_UPDATES_PER_FRAME = 500;
+        private int MAX_UPDATES_PER_FRAME = 100;
+
+        [SerializeField]
+        private Transform followTransform;
 
         public readonly Dictionary<string, SatelliteConstellation> constellations = new();
 
@@ -22,7 +26,7 @@ namespace Assets.Scripts.Satellite
 
         private void CreateGroup(SatelliteConstellationConfig type)
         {
-            var obj = GameObject.Instantiate(satelliteConstellationPrefab, transform);
+            var obj = Instantiate(satelliteConstellationPrefab, transform);
             SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
             group.Initialize(type);
 
@@ -41,6 +45,8 @@ namespace Assets.Scripts.Satellite
 
         public void Update()
         {
+            transform.position = followTransform.position;
+
             int updates = MAX_UPDATES_PER_FRAME;
             foreach (var constellation in constellations.Values)
             {
@@ -49,5 +55,6 @@ namespace Assets.Scripts.Satellite
                     return;
             }
         }
+
     }
 }

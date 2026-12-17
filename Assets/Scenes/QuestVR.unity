@@ -7300,6 +7300,7 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!1 &1331435393
 GameObject:
   m_ObjectHideFlags: 0
@@ -10720,7 +10721,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1928584833}
   - component: {fileID: 1928584832}
-  - component: {fileID: 1928584834}
   m_Layer: 0
   m_Name: SatelliteManager
   m_TagString: Untagged
@@ -10741,6 +10741,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Satellite.SatelliteManager
   satelliteConstellationPrefab: {fileID: 468448716361361490, guid: 8d2e866577a96cd45affc389c7ae67b1, type: 3}
+  MAX_UPDATES_PER_FRAME: 500
+  followTransform: {fileID: 1205317111}
 --- !u!4 &1928584833
 Transform:
   m_ObjectHideFlags: 0
@@ -10756,26 +10758,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1818360608 &1928584834
-PositionConstraint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1928584831}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Weight: 1
-  m_TranslationAtRest: {x: 0, y: 0, z: 0}
-  m_TranslationOffset: {x: 0, y: 0, z: 0}
-  m_AffectTranslationX: 1
-  m_AffectTranslationY: 1
-  m_AffectTranslationZ: 1
-  m_Active: 1
-  m_IsLocked: 1
-  m_Sources:
-  - sourceTransform: {fileID: 1205317111}
-    weight: 1
 --- !u!1 &1935411014
 GameObject:
   m_ObjectHideFlags: 0

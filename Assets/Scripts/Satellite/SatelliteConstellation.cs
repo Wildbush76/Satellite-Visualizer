@@ -143,5 +143,10 @@ namespace Assets.Scripts.Satellite
             }
             return 0;
         }
+
+        private void UpdateSatellitePosition(Satellite satellite)
+        {
+            satellite.UpdatePosition(world.WorldTimeJulian, world.ViewerPositionECI);
+        }
     }
 }
