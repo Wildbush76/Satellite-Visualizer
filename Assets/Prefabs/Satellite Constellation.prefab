@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2d67d822f06d254e8fc605d563384cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Satellite.SatelliteGroup
-  satellitePrefab: {fileID: 2181674829388111850, guid: efd4ccc47f5cccf5b9260657853f846b, type: 3}
+  satellitePrefab: {fileID: 9063472740634140335, guid: efd4ccc47f5cccf5b9260657853f846b, type: 3}
