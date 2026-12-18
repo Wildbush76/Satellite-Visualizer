@@ -99,7 +99,6 @@ namespace Assets.Scripts.Satellite
 
         private void CreateSatellite(SatelliteConfig config)
         {
-
             var newSatelliteObj = Instantiate(satellitePrefab, transform);
             var newSatellite = newSatelliteObj.GetComponent<Satellite>();
 

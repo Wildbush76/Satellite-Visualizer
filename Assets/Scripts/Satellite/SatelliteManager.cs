@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Assets.Scripts.Satellite.Config;
-using UnityEditor.Rendering;
 using UnityEngine;
 
 namespace Assets.Scripts.Satellite
@@ -8,9 +7,6 @@ namespace Assets.Scripts.Satellite
 
     public class SatelliteManager : MonoBehaviour
     {
-
-
-
         [Header("General")]
         [SerializeField]
         private GameObject satelliteConstellationPrefab;
@@ -29,6 +25,10 @@ namespace Assets.Scripts.Satellite
         private GameObject gpsSatellitePrefab;
 
         public readonly Dictionary<string, SatelliteConstellation> constellations = new();
+        private readonly List<SatelliteConstellation> constellationList = new();
+
+        private int constellationUpdatePointer = 0;
+
 
         private void Awake()
         {
@@ -45,18 +45,18 @@ namespace Assets.Scripts.Satellite
         }
 
 
-        private void CreateGroup(SatelliteCategoryConfig category, SatelliteConstellationConfig constellation)
+        private void CreateGroup(SatelliteCategoryConfig category, SatelliteConstellationConfig constellationConfig)
         {
             var obj = Instantiate(satelliteConstellationPrefab, transform);
-            SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
-
+            SatelliteConstellation constellation = obj.GetComponent<SatelliteConstellation>();
+            constellationList.Add(constellation);//Add for the update loop
 
             GameObject prefab = GetPrefabFromConfig(category);
-            group.Initialize(constellation, prefab);
+            constellation.Initialize(constellationConfig, prefab);
 
-            if (!constellations.TryAdd(constellation.CelestrakId, group))
+            if (!constellations.TryAdd(constellationConfig.CelestrakId, constellation))
             {
-                Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", constellation.ToString()), obj);
+                Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", constellationConfig.ToString()), obj);
             }
         }
 
@@ -71,14 +71,18 @@ namespace Assets.Scripts.Satellite
         {
             transform.position = followTransform.position;
 
-            int updates = MAX_UPDATES_PER_FRAME;
-            foreach (var constellation in constellations.Values)
+            int remainingUpdates = MAX_UPDATES_PER_FRAME;
+            if (constellationList.Count <= 0)
+                return;
+
+            while (remainingUpdates > 0)
             {
-                updates = constellation.UpdateSatellites(updates);
-                if (updates == 0)
-                    return;
+                remainingUpdates = constellationList[constellationUpdatePointer].UpdateSatellites(remainingUpdates);
+                if (remainingUpdates > 0)
+                {
+                    constellationUpdatePointer = (constellationUpdatePointer + 1) % constellationList.Count;
+                }
             }
         }
-
     }
 }

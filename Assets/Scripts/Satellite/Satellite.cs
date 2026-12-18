@@ -38,12 +38,10 @@ namespace Assets.Scripts.Satellite
             Vector3 toSatellite = new((float)(eci.X - viewer.X), (float)(eci.Y - viewer.Y), (float)(eci.Z - viewer.Z));
             toSatellite = toSatellite.normalized * ORBIT_RANGE;
 
-            transform.position = toSatellite;
+            transform.localPosition = toSatellite;
 
-            var toFocus = transform.position - focus.position;
+            var toFocus = transform.localPosition - focus.position;
             transform.rotation = Quaternion.LookRotation(toFocus, Vector3.up);
         }
-
-
     }
 }
