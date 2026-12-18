@@ -9,7 +9,7 @@
     - [x] Have starting groups of satellites be GNSS (GPS, Galileo, BeiDou and GLONASS) and Starlink
     - [x] Each group has a unique color coding (Maybe color coding for subgroups too)
     - [x] Be able to filter which groups are being show
-    - [ ] If connected to the internet fetch up to date TLEs for each group (if outdated by some configurable threshold)
+    - [x] If connected to the internet fetch up to date TLEs for each group (if outdated by some configurable threshold)
 
  - [ ] UI
     - [x] Controls for filtering what satellites are visible
