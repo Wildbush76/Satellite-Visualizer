@@ -22,9 +22,6 @@ namespace Assets.Scripts.Satellite
             XmlNode tleMeanElementsNode = ommItem.SelectSingleNode("body/segment/data/meanElements");
             XmlNode tleParametersNode = ommItem.SelectSingleNode("body/segment/data/tleParameters");
 
-
-
-
             //metadata
             omm.SatelliteName = tleMetaDataNode.SelectSingleNode("OBJECT_NAME").InnerText;
             omm.IntlDesignatorStr = tleMetaDataNode.SelectSingleNode("OBJECT_ID").InnerText;
@@ -85,7 +82,6 @@ namespace Assets.Scripts.Satellite
             {
                 ommList.Add(Parse(ommNode));
             }
-
             return ommList;
         }
 

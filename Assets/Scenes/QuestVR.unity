@@ -10743,6 +10743,8 @@ MonoBehaviour:
   satelliteConstellationPrefab: {fileID: 468448716361361490, guid: 8d2e866577a96cd45affc389c7ae67b1, type: 3}
   MAX_UPDATES_PER_FRAME: 500
   followTransform: {fileID: 1205317111}
+  defaultSatellitePrefab: {fileID: 9063472740634140335, guid: efd4ccc47f5cccf5b9260657853f846b, type: 3}
+  gpsSatellitePrefab: {fileID: 5823752160704139454, guid: 66862c05e5999f54c91f762a33160f22, type: 3}
 --- !u!4 &1928584833
 Transform:
   m_ObjectHideFlags: 0

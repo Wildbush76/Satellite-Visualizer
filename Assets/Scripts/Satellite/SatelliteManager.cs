@@ -8,6 +8,10 @@ namespace Assets.Scripts.Satellite
 
     public class SatelliteManager : MonoBehaviour
     {
+
+
+
+        [Header("General")]
         [SerializeField]
         private GameObject satelliteConstellationPrefab;
 
@@ -17,6 +21,13 @@ namespace Assets.Scripts.Satellite
         [SerializeField]
         private Transform followTransform;
 
+        [Header("Satellite Prefabs")]
+
+        [SerializeField]
+        private GameObject defaultSatellitePrefab;
+        [SerializeField]
+        private GameObject gpsSatellitePrefab;
+
         public readonly Dictionary<string, SatelliteConstellation> constellations = new();
 
         private void Awake()
@@ -24,15 +35,28 @@ namespace Assets.Scripts.Satellite
             LoadGroups();
         }
 
-        private void CreateGroup(SatelliteConstellationConfig type)
+        private GameObject GetPrefabFromConfig(SatelliteCategoryConfig config)
+        {
+            return config.Category switch
+            {
+                Category.GNSS => gpsSatellitePrefab,
+                _ => defaultSatellitePrefab,
+            };
+        }
+
+
+        private void CreateGroup(SatelliteCategoryConfig category, SatelliteConstellationConfig constellation)
         {
             var obj = Instantiate(satelliteConstellationPrefab, transform);
             SatelliteConstellation group = obj.GetComponent<SatelliteConstellation>();
-            group.Initialize(type);
 
-            if (!constellations.TryAdd(type.CelestrakId, group))
+
+            GameObject prefab = GetPrefabFromConfig(category);
+            group.Initialize(constellation, prefab);
+
+            if (!constellations.TryAdd(constellation.CelestrakId, group))
             {
-                Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", type.ToString()), obj);
+                Debug.LogWarning(string.Format("A satellite group with the type %s already exists!", constellation.ToString()), obj);
             }
         }
 
@@ -40,7 +64,7 @@ namespace Assets.Scripts.Satellite
         {
             foreach (var category in SatelliteCategoryConfig.ALL_CATEGORIES)
                 foreach (var constellation in category.Members)
-                    CreateGroup(constellation);
+                    CreateGroup(category, constellation);
         }
 
         public void Update()

@@ -4,22 +4,22 @@ using UnityEngine;
 namespace Assets.Scripts.Satellite.Config
 {
 
+    public enum Category
+    {
+        GNSS,
+        COMMUNICATION
+    }
     public sealed record SatelliteCategoryConfig
     {
-        public enum SatelliteCategory
-        {
-            GNSS,
-            COMMUNICATION,
-
-        }
-
         public IReadOnlyList<SatelliteConstellationConfig> Members { get; }
-        public string Name { get; }
+        public string Name { get => this.Category.ToString(); }
+        public Category Category { get; }
 
 
-        private SatelliteCategoryConfig(string name, IReadOnlyList<SatelliteConstellationConfig> members)
+
+        private SatelliteCategoryConfig(Category category, IReadOnlyList<SatelliteConstellationConfig> members)
         {
-            Name = name;
+            this.Category = category;
             Members = members;
             ALL_CATEGORIES.Add(this);
         }
@@ -27,18 +27,18 @@ namespace Assets.Scripts.Satellite.Config
         public static readonly List<SatelliteCategoryConfig> ALL_CATEGORIES = new();
 
 
-        public static readonly SatelliteCategoryConfig GNSS = new("GNSS", new List<SatelliteConstellationConfig>
+        public static readonly SatelliteCategoryConfig GNSS = new(Category.GNSS, new List<SatelliteConstellationConfig>
         {
-            new("GPS", "gps-ops", Color.blue),
-            new("GLONASS", "glo-ops", Color.lightBlue),
-            new("GALILEO", "galileo", Color.darkBlue),
-            new("BEIDOU", "beidou", Color.blueViolet),
-            new("SBAS", "sbas", Color.skyBlue)
+            new(Constellation.GPS, "gps-ops", Color.blue),
+            new(Constellation.GLONASS, "glo-ops", Color.lightBlue),
+            new(Constellation.GALILEO, "galileo", Color.darkBlue),
+            new(Constellation.BEIDOU, "beidou", Color.blueViolet),
+            new(Constellation.SBAS, "sbas", Color.skyBlue)
         });
 
-        public static readonly SatelliteCategoryConfig COMMUNICATION = new("Communication", new List<SatelliteConstellationConfig>
+        public static readonly SatelliteCategoryConfig COMMUNICATION = new(Category.COMMUNICATION, new List<SatelliteConstellationConfig>
         {
-            new("Starlink", "starlink", Color.yellow)
+            new(Constellation.STARLINK, "starlink", Color.yellow)
         });
 
 

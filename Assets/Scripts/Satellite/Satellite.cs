@@ -1,3 +1,4 @@
+using Assets.Scripts.Satellite.Config;
 using UnityEngine;
 using Zeptomoby.OrbitTools;
 namespace Assets.Scripts.Satellite
@@ -9,26 +10,17 @@ namespace Assets.Scripts.Satellite
         private float ORBIT_RANGE = 10;//unity units - This is how far they will actually be
 
         private Transform focus;//the point all the satellites look at
-        private SpriteRenderer sprite;
+        protected SpriteRenderer sprite;
         private Orbit orbit;
         private Color color = Color.gray;
-        public Color Color
+
+        public virtual void Initialize(SatelliteConfig config)
         {
-            get => color; set
-            {
-                if (sprite != null)
-                    sprite.color = value;
-                color = value;
-            }
+            orbit = new(config.omm);
+            color = config.color;
         }
 
-
-        public void Initialize(Omm omm)
-        {
-            orbit = new(omm);
-        }
-
-        void Start()
+        private void Start()
         {
             focus = transform.parent;
             sprite = GetComponent<SpriteRenderer>();
@@ -48,7 +40,7 @@ namespace Assets.Scripts.Satellite
 
             transform.position = toSatellite;
 
-            var toFocus = focus.position - transform.position;
+            var toFocus = transform.position - focus.position;
             transform.rotation = Quaternion.LookRotation(toFocus, Vector3.up);
         }
 

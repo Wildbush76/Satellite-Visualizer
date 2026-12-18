@@ -1,19 +1,21 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Xml;
 using Assets.Scripts.Celestrak;
 using Assets.Scripts.Satellite.Config;
+using UnityEditor;
 using UnityEngine;
 
 namespace Assets.Scripts.Satellite
 {
     public class SatelliteConstellation : MonoBehaviour
     {
-        private readonly List<Satellite> satellites = new();
 
-        [SerializeField]
         private GameObject satellitePrefab;
+
+        private readonly List<Satellite> satellites = new();
         private World world;
         private SatelliteConstellationConfig config;
         private int updatePointer = 0;
@@ -55,12 +57,13 @@ namespace Assets.Scripts.Satellite
             }
         }
 
-        public void Initialize(SatelliteConstellationConfig group)
+        public void Initialize(SatelliteConstellationConfig group, GameObject prefab)
         {
+            satellitePrefab = prefab;
             config = group;
             if (CheckOmmValid(group.OmmFile))
             {
-                LoadOmmFile(group.OmmFile).ForEach(CreateSatellite);
+                CreateSatellitesFromList(LoadOmmFile(group.OmmFile));
             }
             else
             {
@@ -90,18 +93,23 @@ namespace Assets.Scripts.Satellite
             if (await TryDownload())
             {
                 var ommList = LoadOmmFile(config.OmmFile);
-                ommList.ForEach(CreateSatellite);
+                CreateSatellitesFromList(ommList);
             }
         }
 
-        private void CreateSatellite(Omm omm)
+        private void CreateSatellite(SatelliteConfig config)
         {
+
             var newSatelliteObj = Instantiate(satellitePrefab, transform);
             var newSatellite = newSatelliteObj.GetComponent<Satellite>();
 
-            newSatellite.Initialize(omm);
-            newSatellite.Color = config.Color;
+            newSatellite.Initialize(config);
             satellites.Add(newSatellite);
+        }
+
+        private void CreateSatellitesFromList(List<Omm> ommList)
+        {
+            ommList.ForEach(x => CreateSatellite(new(x, config.Color)));
         }
 
         private async Awaitable RefreshOmm()
@@ -110,7 +118,7 @@ namespace Assets.Scripts.Satellite
             {
                 var ommList = LoadOmmFile(config.OmmFile);
                 DestroySatellites();
-                ommList.ForEach(CreateSatellite);
+                CreateSatellitesFromList(ommList);
             }
         }
 
